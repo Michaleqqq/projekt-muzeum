@@ -2,6 +2,18 @@
 #ifndef COMMON
 #define COMMON
 
+struct MuzeumState {
+	int liczba_osob_w_muzeum = 0;
+};
+
+struct Komunikat {
+
+	long mtype;
+	int id;
+	int cena;
+
+}
+
 const int LIMIT=60	//limit osób w muzeum
 const int N=100		//liczba generowancyh zwiedzających
 const int K=2		//liczba kas
