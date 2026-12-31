@@ -2,6 +2,7 @@
 #include <sys/types.h>
 #include <sys/ipc.h>
 #include <sys/msg.h>
+#include <unistd.h>
 #include "utils.hpp"
 #include "common.hpp"
 
@@ -28,6 +29,7 @@ while(true){
 	if(czy_moze_wejsc == 1){
 		kasa += cena_biletu( kom.wiek, kom.czy_eog);
 		kom.czy_moze_wejsc = 1;
+		cout << "kasjer pid: " << getpid() << " wpuscil pid: " << kom.id << " stan kasy: " << kasa << endl;
 		}
 	msgsnd(msg_id,&kom, sizeof(Komunikat) - sizeof(long),0);
 	}

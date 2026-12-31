@@ -12,7 +12,7 @@ using namespace std;
 
 int main(int argc, char *argv[]){
 
-Komunikat kom;
+Komunikat kom{};
 srand(time(nullptr) ^ getpid());
 int wiek = (rand()%100)+1;
 //bool ma_d = 0;
