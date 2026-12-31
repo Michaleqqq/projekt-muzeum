@@ -33,9 +33,9 @@ if(key_msg == -1){
 
 int id_msg = msgget(key_msg, 0600);
 
-msgsnd(id_msg, &kom, sizeof(Komunikat), 0);
+msgsnd(id_msg, &kom, sizeof(Komunikat) - sizeof(long), 0);
 
-msgrcv(id_msg, &kom, sizeof(Komunikat), getpid(), 0);
+msgrcv(id_msg, &kom, sizeof(Komunikat) - sizeof(long), getpid(), 0);
 
 if(kom.czy_moze_wejsc == 1){
 	cout << "pid: "<< getpid() <<" zwiedza" << endl;

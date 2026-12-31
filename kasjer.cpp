@@ -22,13 +22,13 @@ cout << "perror(msg_id)" << endl;
 exit(23);
 }
 while(true){
-	msgrcv(msg_id, &kom, sizeof(Komunikat), 1, 0);
+	msgrcv(msg_id, &kom, sizeof(Komunikat) - sizeof(long), 1, 0);
 	bool czy_moze_wejsc = 1;
 	kom.mtype = kom.id;
 	if(czy_moze_wejsc == 1){
 		kasa += cena_biletu( kom.wiek, kom.czy_eog);
 		kom.czy_moze_wejsc = 1;
 		}
-	msgsnd(msg_id,&kom, sizeof(Komunikat),0);
+	msgsnd(msg_id,&kom, sizeof(Komunikat) - sizeof(long),0);
 	}
 }

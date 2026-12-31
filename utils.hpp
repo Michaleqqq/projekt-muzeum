@@ -1,4 +1,6 @@
+
 #pragma once
+#include<ctime>
 
 int cena_biletu(int wiek, bool czy_eog);
 tm muzeum_koniec(const tm& data);

@@ -24,6 +24,8 @@ cin >> x;
 
 if(x == 'y'){
 	t = podaj_date();
+}else{
+localtime_r(&czas,&t);
 }
 
 if(czy_otwarte(t)){
