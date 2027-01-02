@@ -2,7 +2,13 @@
 #ifndef COMMON
 #define COMMON
 
-struct MuzeumState {
+enum SemMenu {
+SEM_SHM = 0,
+SEM_LOG = 1,
+SEM_NR = 2
+};
+
+struct Muzeum {
 	int liczba_osob_w_muzeum = 0;
 };
 

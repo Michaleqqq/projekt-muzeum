@@ -4,6 +4,7 @@
 #include<sys/ipc.h>
 #include<sys/msg.h>
 #include<sys/shm.h>
+#include<sys/sem.h>
 #include<sys/wait.h>
 #include<unistd.h>
 #include<ctime>
@@ -36,6 +37,7 @@ localtime_r(&czas,&t);
 
 if(czy_otwarte(t)){
 
+Muzeum* muzeum;
 key_t key_sem = ftok(".",'S');
 key_t key_shm = ftok(".",'M');
 key_t key_msg = ftok(".",'Q');
@@ -46,9 +48,12 @@ vector<pid_t> pidy_z;
 		cout << "perror(ftok)" << endl;
 	}
 
-	//int id_sem = semget( key_sem, sizeof(int), IPC_CREAT | 0600);
-	int id_shm = shmget( key_shm, sizeof(MuzeumState), IPC_CREAT | 0600);
+	int id_sem = semget( key_sem, SEM_NR, IPC_CREAT | 0600);
+	if(semctl(id_sem, SEM_SHM, SETVAL, 1) == -1) {perror("semctl");exit(EXIT_FAILURE);}
+	int id_shm = shmget( key_shm, sizeof(Muzeum), IPC_CREAT | 0600);
 	int id_msg = msgget( key_msg, IPC_CREAT | 0600);
+	muzeum = static_cast<Muzeum*>(shmat(id_shm, 0, 1));
+	if(muzeum == (void*)-1){perror("shmat");exit(EXIT_FAILURE);}
 
 	if( id_shm == -1 ){
 		cout << "perror(semget)" << endl;

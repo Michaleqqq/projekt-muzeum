@@ -2,8 +2,32 @@
 #include<ctime>
 #include<cstdlib>
 #include"utils.hpp"
+#include<sys/sem.h>
 
 using namespace std;
+
+void sem_zwolnij(int sem_id, int sem_nr){
+
+struct sembuf sem = {sem_nr, 1, SEM_UNDO};
+
+	while(semop(sem_id, &sem, 1) == -1){
+		if(errno == EINTR) continue;
+		perror("sem zwolnij");
+		exit(EXIT_FAILURE);
+	}
+}
+
+void sem_zajmij(int sem_id, int sem_nr){
+
+struct sembuf sem = {sem_nr, -1, SEM_UNDO};
+
+	while(semop(sem_id, &sem, 1) == -1){
+		if(errno == EINTR) continue;
+		perror("sem zajmij");
+		exit(EXIT_FAILURE);
+	}
+
+}
 
 int cena_biletu(int wiek, bool czy_eog){
 
