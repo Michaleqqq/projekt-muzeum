@@ -2,6 +2,8 @@
 #include<ctime>
 #include<cstdlib>
 #include"utils.hpp"
+#include<cerrno>
+#include<cstdio>
 #include<sys/sem.h>
 
 using namespace std;

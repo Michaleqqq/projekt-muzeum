@@ -23,14 +23,14 @@ key_t key_shm = ftok(".",'M');
 if(key_shm == -1){perror("key_shm");exit(EXIT_FAILURE);}
 
 int sem_id = semget(key_sem, 0, 0600);
-if(sem_id == -1){perror("sem_id"), exit(EXIT_FAILURE);}
+if(sem_id == -1){perror("sem_id"); exit(EXIT_FAILURE);}
 int msg_id = msgget(key_msg,0600);
 if(msg_id == -1){perror("msg_id"); exit(EXIT_FAILURE);}
 int shm_id = shmget(key_shm, 0, 0600);
 if(shm_id == -1){perror("shm_id"); exit(EXIT_FAILURE);}
 
-muzeum = static_cast<Muzeum*>(shmat(shm_id, 0, 1));
-if(muzeum == (void*)muzeum){perror("shmat");exit(EXIT_FAILURE);}
+muzeum = static_cast<Muzeum*>(shmat(shm_id, 0, 0));
+if(muzeum == (void*)-1){perror("shmat");exit(EXIT_FAILURE);}
 
 while(true){
 	msgrcv(msg_id, &kom, sizeof(Komunikat) - sizeof(long), 1, 0);

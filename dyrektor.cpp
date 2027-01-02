@@ -48,22 +48,16 @@ vector<pid_t> pidy_z;
 		cout << "perror(ftok)" << endl;
 	}
 
-	int id_sem = semget( key_sem, SEM_NR, IPC_CREAT | 0600);
-	if(semctl(id_sem, SEM_SHM, SETVAL, 1) == -1) {perror("semctl");exit(EXIT_FAILURE);}
-	int id_shm = shmget( key_shm, sizeof(Muzeum), IPC_CREAT | 0600);
-	int id_msg = msgget( key_msg, IPC_CREAT | 0600);
-	muzeum = static_cast<Muzeum*>(shmat(id_shm, 0, 1));
-	if(muzeum == (void*)-1){perror("shmat");exit(EXIT_FAILURE);}
+	int sem_id = semget( key_sem, SEM_NR, IPC_CREAT | 0600);
+	if(sem_id == -1){perror("sem_id"); exit(EXIT_FAILURE);}
+	int shm_id = shmget( key_shm, sizeof(Muzeum), IPC_CREAT | 0600);
+	if(shm_id == -1){perror("shm_id"); exit(EXIT_FAILURE);}
+	int msg_id = msgget( key_msg, IPC_CREAT | 0600);
+	if(msg_id == -1){perror("msg_id"); exit(EXIT_FAILURE);}
 
-	if( id_shm == -1 ){
-		cout << "perror(semget)" << endl;
-	}
-	else if( id_shm == -1 ){
-		cout << "perror(shmget)" << endl;
-	}
-	else if( id_msg == -1 ){
-		cout << "perror(msgget)" << endl;
-	}
+	if(semctl(sem_id, SEM_SHM, SETVAL, 1) == -1) {perror("semctl");exit(EXIT_FAILURE);}
+	muzeum = static_cast<Muzeum*>(shmat(shm_id, 0, 0));
+	if(muzeum == (void*)-1){perror("shmat");exit(EXIT_FAILURE);}
 
 	for(int i = 0; i < K; i++){
 		pid_t pid = fork();
